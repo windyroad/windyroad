@@ -16,6 +16,7 @@ Before judging individual passages, reconstruct the argument in reading order. S
 
 - **Keep the reader's question in view.** Identify the strongest natural objection or alternative and check when it first matters. If theory, terminology or method delays the answer, name the first point where the reader needs it and what makes the detour costly.
 - **Carry examples and evidence forward.** Look for a worked example the writer can develop as the argument gets harder. A new example should do specific work the current one cannot. Inspect where evidence enters, whether the claim it supports is already in view, and whether the piece must reintroduce the same subject later.
+- **Check what is knowable at the point of decision.** Separate what the reader learns in hindsight from what someone could know before acting. A proposed alternative must explain how it obtains the information it relies on. Flag comparisons that give one option knowledge or resources it would have to acquire, then omit that work from the comparison. Explain which missing step could change the conclusion.
 - **Match detail to the decision.** Keep enough method and evidence in the main path to make the argument credible. Flag protocol detail that suspends the reader's question without helping them answer it. Identify the smallest piece of detail the main argument needs before suggesting a move, cut or supporting section.
 - **Pay off the opening.** Verify that the close returns to the title's question at the level the evidence permits and gives the reader a concrete decision or next step.
 

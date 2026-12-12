@@ -4,9 +4,21 @@ Draft for Tom Howard's review. The article is excluded from the production expor
 
 Review date: 2026-12-12
 
-Final article SHA-256: `f44387d35bd89e870fe700557016b0c87c0fa56cc9ff4a8a2bb9b2a28ae858f3`
+Final article SHA-256: `edbc3503b794582e908c04c512dd229d89873e46547dad8cf6a2b5ca0f7214ab`
 
-## Article flow review
+## Evidence available before acting
+
+The previous reviews praised “Run the discount test first.” Tom identified the missing step. Before any execution, the developer knows what changed and has to determine which test will fail. Naming the right test in hindsight gives the alternative an answer it has to obtain.
+
+The editorial rubric now asks what each option can know at the time of a decision and how it obtains any necessary information. A fresh critic applied the general rule to the pinned prior draft at `f9957d3` and flagged the hidden selection work. A second calibration used two unrelated warehouse outlines. It flagged a proposal to recount only incorrect bins because the supervisor had no way to identify them. It accepted a comparison that used an available scan log to choose bins and counted the time to search and validate it. Neither outline is part of the rubric.
+
+The revised opening leaves the failing test unknown. The proposed comparison starts from the same submission evidence and counts the cost of choosing tests, running them, or preparing inputs and predicting outcomes. The skip decision now includes checking costs and scopes eligible tests by the consequences of missing a failure. The earlier editorial pass applies to its recorded version. The fresh editorial review of the first rewrite also flagged the cost of sampled checks and the need to interpret the radiation benchmark's reported error. Those passages were revised. The final editorial and cold rechecks passed.
+
+The final article renders as a draft and remains absent from the production routes.
+
+## Prior article flow review
+
+Article SHA-256: `f44387d35bd89e870fe700557016b0c87c0fa56cc9ff4a8a2bb9b2a28ae858f3`
 
 The editorial rubric now requires a reading-order account of the questions the essay opens, the transitions and detours it asks readers to follow, and what the close delivers. The cognitive accessibility guide now requires first-encounter checks at major changes of subject, example, detail or purpose. Reviewers were given the article and their applicable guidance in fresh contexts. Later editorial rounds included the preceding weaknesses as required by the rubric.
 
