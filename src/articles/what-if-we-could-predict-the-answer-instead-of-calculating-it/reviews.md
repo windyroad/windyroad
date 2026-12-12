@@ -4,7 +4,25 @@ Draft for Tom Howard's review. The article is excluded from the production expor
 
 Review date: 2026-12-12
 
-Article SHA-256: `10b2491d3af6c7b288f917acaf7d2e202b0ae2a1f39774777560e7ed6ef879f4`
+Final article SHA-256: `e16dd0a265ebeb4156405d128e0fa19e3cf8fbe94aa1d6467f3b8b55a1b05c90`
+
+## Browser critic rounds
+
+Separate unpersonalized temporary ChatGPT chats received the full article and their own criteria. The fresh reviewers did not receive prior findings or author discussion. The comprehension reviews included the table and visible pull quote. The browser critics assessed the essay and did not verify external facts.
+
+| Draft | Editorial and methodology | First-encounter comprehension | Response |
+| --- | --- | --- | --- |
+| `75819ba` | Revise and resubmit. The trial lacked a comparison with prioritised test execution and needed a clearer hierarchy of research questions, success criteria and treatment of incomplete outcomes. | Targeted revisions. The information cutoff, calibration sequence, measurement runs and failure denominators needed precision. | Reorganised the draft around early warnings, with skipping tests and checking specifications as separate questions. Added a three-group comparison and specified timing, outcomes and uncertainty. |
+| `83ee37b` | PASS with advice. It found the prioritised execution comparator and trial design credible. It suggested reporting both the full study population and the group whose original changes failed, and naming a comparator for finding counterexamples. | REVISE. The acceptable developer effort, threshold check, table header, timing of model warnings and two skipping risk limits needed clearer wording. | Clarified those passages. Defined separate table columns for execution and visible feedback, and made clear that a prediction cannot hold up the test run. |
+| `0206182` | PASS with advice. It suggested naming random allocation and property-based testing explicitly. | PASS. No material issues with the article's terminology, numerical examples, table or argument in reading order. | Added those two specifics. Both reviewers checked the changes in the context of the full draft and confirmed PASS. |
+
+## Current voice and content risk
+
+PASS for voice. PASS for content risk with all five axes low. A separate reviewer covered the full revised article and rechecked the final additions at the hash above. The requested title is retained. The Facebook figures identify the deployment stage and cost comparison from the original paper.
+
+## Earlier independent reviews
+
+This record covers the draft at `75819ba`. SHA-256: `10b2491d3af6c7b288f917acaf7d2e202b0ae2a1f39774777560e7ed6ef879f4`.
 
 ## Editorial critic
 
@@ -36,4 +54,4 @@ The independent content-risk review initially rejected the GraphCast statistic. 
 
 ## Site checks
 
-Lint passed. The test suite passed with 627 tests and two skipped. The dependency freshness check exited successfully and reported existing advisories. The static export succeeded on retry after the existing Next.js 16.4.2 security advisory interrupted the first invocation. The article renderer produced the seven section headings, pull quote and eight source links in development mode. The title produces the expected route and the production export contains neither that route nor a blog-list entry for it. No hosted preview was qualified. The main workflow runs on pushes to master.
+Lint, the production export and direct verification of the draft route and rendered trial table passed in the current revision. The prior round's test suite passed with 627 tests and two skipped. The dependency freshness check exited successfully and reported existing advisories. The static export succeeded on retry after the existing Next.js 16.4.2 security advisory interrupted the first invocation. The article renderer produced the seven section headings, pull quote and eight source links in development mode. The title produces the expected route and the production export contains neither that route nor a blog-list entry for it. No hosted preview was qualified. The main workflow runs on pushes to master.

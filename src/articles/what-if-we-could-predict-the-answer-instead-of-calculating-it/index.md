@@ -66,7 +66,7 @@ The simplest way to get earlier feedback might be to run a few relevant tests fi
 | Selected tests first | Rank tests by changed files and past failures. Run the highest-ranked tests first, then the rest. | Show results from the highest-ranked tests as soon as they finish. |
 | Model warnings | Start prediction at submission and queue the required tests as usual. | Show any warning ready before the first test starts. Report test results as usual. |
 
-All three groups run the same required tests. If the model needs more time than the usual wait before tests start, let the tests start and record that the change received no warning. Assignment stays the same through retries of a change. When developers work together closely enough to share warnings across groups, assign whole teams to a group and account for that when estimating uncertainty.
+All three groups run the same required tests. If the model needs more time than the usual wait before tests start, let the tests start and record that the change received no warning. Assign changes to groups at random and keep the same assignment through retries. If developers are likely to share warnings, assign whole teams at random and account for that when estimating uncertainty.
 
 Start the clock at the first submission. Save that version and run the suite on it separately to find which changes started with a failure. Keep those results hidden from developers and off the queue serving the trial. Across all submitted changes, track elapsed time to a passing run and active time spent investigating and fixing changes. Report the results for initially failing changes as well. Use the same fixed observation window for both measures. Report changes that never pass in that window alongside the time results so they don't disappear from the comparison.
 
@@ -102,7 +102,7 @@ Take one rule for the same shopping cart. A discount must never take the amount 
 
 The existing suite tells us what happened when those tests ran. To judge whether the cart follows the written rule in all cases, we'd need evidence that goes beyond those tests. If there are few enough possible inputs, you might be able to check every case. A proof can establish that a rule holds for all inputs under stated assumptions. A separate implementation of the rule can help check the cases you evaluate. Known counterexamples can show whether the model recognises violations.
 
-I'd compare how often a model and a tool that generates test cases each find a new, reproducible counterexample within the same time budget. Whether a prediction can ever provide enough evidence to satisfy a particular requirement is a separate experiment.
+I'd compare the model with a property-based testing tool, which generates inputs to check a stated rule. Give both the same time to find a new, reproducible counterexample. Whether a prediction can ever provide enough evidence to satisfy a particular requirement is a separate experiment.
 
 ## Where else could prediction pay?
 
