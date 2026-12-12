@@ -1,0 +1,39 @@
+# What if we could predict the answer instead of calculating it? Review receipt
+
+Draft for Tom Howard's review. The article is excluded from the production export. The date is provisional. Social drafts are staged after the canonical article is published under the repository's workflow.
+
+Review date: 2026-12-12
+
+Article SHA-256: `10b2491d3af6c7b288f917acaf7d2e202b0ae2a1f39774777560e7ed6ef879f4`
+
+## Editorial critic
+
+Three independent rounds covered the whole research essay. It contains no figures. The essay uses the editorial rubric's applicable criteria for a speculative research argument, including a concrete opening, a testable mechanism, evidence, limits and a practical close.
+
+| Round | Verdict | Findings and response |
+| --- | --- | --- |
+| 1 | WEAKNESSES_FOUND | Moved Facebook's selection study to the predicted-pass section, the specification example after the test experiment and the computational surrogate study next to the determinism distinction. Added ordinary test feedback as the control condition for the live trial. |
+| 2 | WEAKNESSES_FOUND | Added expert checks and intentionally incomplete inputs to validate the decision to predict. Added criteria for selecting a candidate for the first trial and a separate comparison of simpler and more complex warnings. |
+| 3 | REJECTED (critic-loop-exhausted) | The comparison needed to distinguish elapsed time from developer effort. After the verdict, the article was revised to capture both measures in both arms, predeclare a success criterion and carry it into the follow-up trial. The revised passage has no independent editorial verdict. |
+
+## Cognitive accessibility
+
+PASS for First-encounter Comprehension. Independent cold reads covered the title, opening, all seven sections, lists, visible pull quote and link labels in source order. There are no figures or captions. Findings led to plainer explanations of the two test-selection measures, an explicit definition of the saved original revision for both trial groups and a distinction between the proportion of test runs predicted and the proportion of changes that trigger a warning. The last reviewer read the full article and confirmed the final experiment passage and adjacent decision steps after those last changes. This was an article content review.
+
+## Voice and content risk
+
+The independent voice review cleared the research-essay register after first-use gloss and precision edits. The author's requested title was retained.
+
+The independent content-risk review initially rejected the GraphCast statistic. The revision uses the published comparison of about nine in ten of 1,380 targets. The subsequent full review passed with low risk across all five axes. The reviewer rechecked the final wording and confirmed both passes against the final article hash.
+
+## Source verification
+
+- **Predictive Test Selection.** The first preprint appeared in October 2018 and the paper was presented at ICSE in May 2019. Facebook's team reported halving infrastructure costs for testing changes, finding over 95% of individual failures and flagging over 99.9% of faulty changes. [Preprint and version history](https://arxiv.org/abs/1810.05286). [Conference programme](https://2019.icse-conferences.org/details/icse-2019-Software-Engineering-in-Practice/22/Predictive-Test-Selection).
+- **Atmospheric radiation.** Ukkonen's offline evaluation used a year of data held out from training and tuning and compared neural predictions with the existing radiation code's outputs. [Paper and results](https://doi.org/10.1029/2021MS002875).
+- **Selective prediction and calibration.** The studies support abstaining, comparing scores with observed results, and rechecking reliability as the examples change. [SelectiveNet](https://proceedings.mlr.press/v97/geifman19a.html). [Calibration study](https://proceedings.mlr.press/v70/guo17a.html). [Dataset shift study](https://proceedings.neurips.cc/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html).
+- **Decisions API.** The guide confirms GPT-6 Luna and predicate answers that are probability estimates. The proposed software-testing use has no demonstrated results in the article. [API guide](https://developers.openai.com/api/docs/guides/decisions).
+- **GraphCast.** The Science paper reports ten days of forecasts in under a minute and about 90% of 1,380 targets. The authors' open copy identifies Google Cloud TPU hardware and the comparison forecast. [Science paper](https://www.science.org/doi/10.1126/science.adi2336). [Authors' open copy](https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/graphcast-ai-model-for-faster-and-more-accurate-global-weather-forecasting/Learning_skillful_medium-range_global_weather_forecasting.pdf).
+
+## Site checks
+
+Lint passed. The test suite passed with 627 tests and two skipped. The dependency freshness check exited successfully and reported existing advisories. The static export succeeded on retry after the existing Next.js 16.4.2 security advisory interrupted the first invocation. The article renderer produced the seven section headings, pull quote and eight source links in development mode. The title produces the expected route and the production export contains neither that route nor a blog-list entry for it. No hosted preview was qualified. The main workflow runs on pushes to master.
