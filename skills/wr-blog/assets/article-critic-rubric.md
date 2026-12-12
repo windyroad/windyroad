@@ -10,6 +10,19 @@ Default genre: root-cause / prevention guide. Uses a public incident as the entr
 
 Engineering leaders (CTOs, Heads of Engineering, VPs), software developers, and technical founders. Sophisticated technical readers who want to learn something concrete.
 
+## Article flow
+
+Before judging individual passages, reconstruct the argument in reading order. State the question the title and opening create. At each major transition, identify what the reader is waiting to learn and what the next section delivers. Note where the article leaves a question open, changes subject, then returns to it. Include this short reading-order account under RELEVANT CONTEXT, even on a pass.
+
+- **Keep the reader's question in view.** Identify the strongest natural objection or alternative and check when it first matters. If theory, terminology or method delays the answer, name the first point where the reader needs it and what makes the detour costly.
+- **Carry examples and evidence forward.** Look for a worked example the writer can develop as the argument gets harder. A new example should do specific work the current one cannot. Inspect where evidence enters, whether the claim it supports is already in view, and whether the piece must reintroduce the same subject later.
+- **Match detail to the decision.** Keep enough method and evidence in the main path to make the argument credible. Flag protocol detail that suspends the reader's question without helping them answer it. Identify the smallest piece of detail the main argument needs before suggesting a move, cut or supporting section.
+- **Pay off the opening.** Verify that the close returns to the title's question at the level the evidence permits and gives the reader a concrete decision or next step.
+
+A clear paragraph, informative study or worthwhile analogy can still break the flow. For a material break, cite both sides of the transition or the departure and return. State the unresolved reader question, why the intervening material delays it and the smallest change that restores the link. An intentional shift that carries the argument forward is fine. An unresolved material flow problem belongs in WEAKNESSES and prevents a pass.
+
+When changing the flow guidance, try it on a known rough article and a revised version. Give each reader only one version and the guidelines. Check that the rough draft earns concrete findings where it loses the reader and that the revision can pass without penalising purposeful shifts. Record the draft versions, passages and actual verdicts.
+
 ## What to read for
 
 Read the draft and return STRENGTHS, WEAKNESSES, and optional RELEVANT CONTEXT, each with specific passage citations. Weigh the article against these analytical-quality axes:

@@ -6,110 +6,59 @@ tags: ['ai', 'software delivery', 'testing']
 draft: true
 ---
 
-You've changed three lines of code. Your test suite takes twenty minutes. One test will fail because of your change.
+You've moved a line of code in a shopping cart. Now the cart rounds a percentage discount once on the total, instead of rounding each line item. One test will fail. The suite takes twenty minutes.
 
-Suppose a model could point to that test and show you where to look in five seconds. You could find and fix the bug before the first run. You'd still run every required test on the fix.
+Suppose a model could flag the right test in five seconds and point you to the rounding change. You could start investigating while you'd otherwise be waiting. You'd still run every required test on the fix.
 
-Those times are hypothetical. A warning that arrives in seconds gives you a chance to fix the bug during the minutes you'd otherwise spend waiting. <span data-pull>A predicted test failure is a lead a developer can check before starting the suite.</span> A predicted pass raises the stakes. Would you rely on it enough to skip a test?
+Those times are hypothetical. There's a simpler way to get early feedback. Run the discount test first. If it finishes in seconds, you have an answer you can act on. An early warning buys time to investigate. A predicted pass raises a separate question. When would you trust it enough to skip the test?
 
-## What makes an answer predictable?
+## Early warnings and early test results
 
-I can use today's forecast to decide whether to take an umbrella in Wamberal this afternoon. I wouldn't make the same decision today for 19 June 2028. The forecast needs observations close enough to the day to be useful.
+At Facebook, researchers used past results to choose which potentially affected tests to run at merge time. The full suite ran later on the main branch. The selected tests still flagged more than 99.9% of changes with a failing test and surfaced more than 95% of individual failures in an evaluation that excluded flaky results. Testing infrastructure costs fell by half compared with selection based on build dependencies. Their system chose which tests to run at a particular stage. For the early-warning trial, I'd use this idea to change the order in which the required tests run. [Predictive Test Selection](https://arxiv.org/abs/1810.05286).
 
-A deterministic test poses a different question. If we fix the code, inputs and execution conditions, the outcome is determined. The model may never see the data or service the test uses. Even with those details, it may struggle to work out what the code will do. Some tests are also cheap enough that running them is the fastest way to find out.
+I'd start with one slow suite and compare three workflows. Run it in its usual order, run likely failures first, or show model warnings before the usual run starts. Give all three the same test capacity and computing budget. Every required test still runs. The warning group gets any prediction ready during the usual wait before the first test starts. The suite starts as usual even if the model has no time to warn.
 
-- **Is the outcome determined?** A test with fixed inputs and no source of randomness can have a definite result. A future event can depend on conditions we have yet to observe.
-- **Can we predict it from what we have?** A model needs evidence that bears on the answer, and the answer needs to be within the model's demonstrated ability.
-- **Does prediction save enough to justify using it?** Count the time and compute for the prediction, the work it triggers and the consequences of errors.
+<span data-pull>A warning has to earn its place against running the relevant test first.</span> I'd measure how long it takes until all required tests pass on the change and how much time developers actively spend investigating and fixing each change. A faster result can be worth some extra investigation. Before the trial, set the smallest worthwhile gain in elapsed time and the most extra investigation time you would accept. Count time spent on false alarms as well as time saved on useful warnings. If running selected tests first gets people to a fix just as quickly for less work, I'd start there.
 
-Peter Ukkonen's study gives an example of learning to approximate a known calculation. He trained neural networks to reproduce parts or all of a calculation of how radiation travels through the atmosphere. He checked the predictions against the outputs of the existing code using a year of data kept aside for evaluation. Could a model learn from past code and test results the same way? I'd check it against real test runs to see whether it could give developers an early lead. [Atmospheric radiation study](https://doi.org/10.1029/2021MS002875).
+The cart test has a definite answer if the code, inputs and execution conditions are fixed. In this trial, I'd withhold a warning when the model lacks test data or settings that could change the result. For example, if it can't see how the cart rounds fractional cents, let the test run without a prediction. Where it has enough evidence, it can estimate the chance of failure. Check those estimates against past results. Among tests given a 10% chance of failure, for example, roughly one in ten should fail. [SelectiveNet](https://proceedings.mlr.press/v97/geifman19a.html) explores when to decline a prediction. [Research on calibration](https://proceedings.mlr.press/v70/guo17a.html) and [what happens when the inputs change](https://proceedings.neurips.cc/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html) explains why I'd check these estimates again as the code and tests change.
 
-## Flagging a likely failure
+I haven't run the experiment. I'd start with a simple rule based on changed files and past failures. A general-purpose model and then a purpose-trained model would have to improve on that. Even a model that predicts failures well on past changes still has to show that its warnings help someone fix the cart sooner.
 
-Imagine you've moved a rounding operation in a shopping cart. The model flags the test for a percentage discount on a cart with two line items. It points to the changed line and suggests that rounding the total once can produce a different result from rounding each line. You open the test, inspect the example and decide whether the change needs a fix. The predicted failure is a lead you can check. The suite still decides whether the change clears the test gate.
+<details>
+<summary>How I'd run the early-warning trial</summary>
 
-I'd start by asking whether the warning helps the developer find and fix the defect sooner. A false alarm sends someone looking for a bug that doesn't exist. A missed warning at this stage leaves the existing tests to catch the failure. I'd measure how much sooner developers get to a fix and how much extra work the warnings demand.
+**Historical comparison.** Use only information available at submission, before any test runs. Train on older changes, choose when the model should warn on later changes and check those rules on the newest changes. Keep retries and near-duplicates together, set aside tests that sometimes fail without a relevant code change, and use changes with results from the full set under study. For a pretrained model, prefer changes it couldn't have seen. OpenAI's Decisions API uses GPT-6 Luna and can return probability estimates. I'd use it to try two questions, whether the evidence is sufficient and whether the test will fail. Withhold known required inputs to check the first answer and use actual test results to check the second. [Decisions API documentation](https://developers.openai.com/api/docs/guides/decisions).
 
-## When the model predicts and when it stands aside
+**Warning measures.** Among failed tests, count the share with no warning. Among changes with a failing test, count the share where no failing test drew a warning. Both measures include cases where the model declined to predict. Also report false alarms, the share of tests the model predicts and the share of changes that receive warnings.
 
-A purpose-trained language model could use the code and test together to estimate what happens when the test runs. Its training examples would pair the code and test as they existed before a run with the observed result. The model would learn to estimate failure probabilities from those examples. A plausible explanation could help a developer investigate, but it would earn its place by being useful in practice.
+**Live comparison.** Assign changes at random and keep the assignment through retries. If developers would share warnings, randomise by team and account for that in the analysis. Test copies of original submissions on a separate queue with results hidden from participants. This identifies changes that started with a failure without altering live feedback. Report elapsed and active time across all changes and among initially failing changes. Use the same observation window for every change and report how many changes never pass the full suite within it. If the estimates can't distinguish a worthwhile gain from no gain, call the trial inconclusive. If warnings help, compare a test name alone with a warning that also suggests a cause. Repeat on another repository before drawing broader conclusions.
 
-1. **Check whether to predict.** If the test depends on a live service or test data the model can't see, run it without a prediction. Start with a kind of test with enough past runs to measure accuracy on its own, such as tests of price calculations.
-2. **Estimate the outcome.** Give the model the change, the relevant code and test, and any dependency or environment details known at the time. Predict the chance of failure. If it flags a line of code, check whether that lead helps developers find the cause.
-3. **Decide how to use the estimate.** In the warning trial, show the warning only if the chance of failure is high enough to justify a developer's time. Run all the required tests. The same estimate could inform a later study of predicted passes. The cost of letting a faulty change through would set a different threshold.
+</details>
 
-First calibrate the model's scores on past data. For example, among tests assigned a 10% chance of failure, check whether roughly one in ten fails. Then choose the thresholds for issuing warnings. On a separate set of past runs, measure the missed failures and false alarms those thresholds produce. Fix the thresholds before the live trial.
+## When a prediction could replace a test run
 
-[SelectiveNet](https://proceedings.mlr.press/v97/geifman19a.html) is a precedent for training a model to answer some inputs and decline others. Its authors measured how error changes as the model makes predictions for a larger share of inputs. That same tradeoff matters here. A low error rate on a small fraction of cheap tests may save very little. [Research on calibration](https://proceedings.mlr.press/v70/guo17a.html) explains why a model's raw scores need checking against observed results. [Research on changing input distributions](https://proceedings.neurips.cc/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html) shows why scores calibrated on yesterday's data can become unreliable as inputs change.
+Early warnings change when you learn about a possible failure. To replace a test run, a predicted pass would have to carry enough weight on its own. Suppose the model predicts that the cart's rounding test will pass. What would you need to know before skipping that run?
 
-## A first experiment
+Imagine 10,000 individual test runs, with ten failures. A model that always predicts a pass is 99.9% accurate. It misses every failure. I'd first record which tests the model would skip while still running them all. Then I'd ask three questions.
 
-I haven't run these experiments. I could use OpenAI's Decisions API to ask a general-purpose model two questions before training one of my own. Do the supplied files include the test data and settings that affect the result? How likely is the test to fail? The API uses GPT-6 Luna and can return probability estimates about supplied evidence. I'd verify the answers separately. For the first, I'd have someone familiar with each test check which code, data and settings it needs. Start with complete examples, then withhold a required input from some and see whether the model spots the gaps. For the second, compare the predicted probabilities with what the tests did. [OpenAI Decisions API documentation](https://developers.openai.com/api/docs/guides/decisions).
-
-### Predicting outcomes on past changes
-
-I'd start with one slow suite. Use only what was available at submission, before the first required test starts. That cutoff applies to the model and every comparison. Use the oldest changes for training, later changes to calibrate scores and choose thresholds, and the newest changes to check those choices. Keep retries and near-duplicates together. For a model trained elsewhere, use private changes it could never see or changes made after that model version was released.
-
-Use changes where the full set of tests under study ran. An unrun test has an unknown outcome. Keep flaky tests separate. A test that passes on one run and fails on another gives you an uncertain answer for the same change.
-
-Start with the general-purpose model and a rule that ranks tests by which files changed. A simpler model might also use past failures. Train a purpose-built model if there is room to improve on those approaches. Use held-out runs to compare how much time and compute each candidate needs to return a warning.
-
-Of the tests that failed, measure the share that drew no warning. Of the changes with a failing test, measure the share with no warning about any of their failing tests. Include cases where the model declined to predict. Count false alarms as warnings about tests that would have passed. Also report the share of test runs the model predicted and the share of changes that triggered a warning. A system that warns only about the easiest cases may look precise while leaving most failures to the suite.
-
-### Comparing early warnings with early test results
-
-The simplest way to get earlier feedback might be to run a few relevant tests first. I'd compare three ways to handle a new change under the same limits on test runners and computing time. Choose the warning approach using the results on past runs.
-
-| Group | Test execution | What the developer sees |
-| --- | --- | --- |
-| Ordinary test feedback | Run the required tests in their usual order. | Report results as usual. |
-| Selected tests first | Rank tests by changed files and past failures. Run the highest-ranked tests first, then the rest. | Show results from the highest-ranked tests as soon as they finish. |
-| Model warnings | Start prediction at submission and queue the required tests as usual. | Show any warning ready before the first test starts. Report test results as usual. |
-
-All three groups run the same required tests. If the model needs more time than the usual wait before tests start, let the tests start and record that the change received no warning. Assign changes to groups at random and keep the same assignment through retries. If developers are likely to share warnings, assign whole teams at random and account for that when estimating uncertainty.
-
-Start the clock at the first submission. Save that version and run the suite on it separately to find which changes started with a failure. Keep those results hidden from developers and off the queue serving the trial. Across all submitted changes, track elapsed time to a passing run and active time spent investigating and fixing changes. Report the results for initially failing changes as well. Use the same fixed observation window for both measures. Report changes that never pass in that window alongside the time results so they don't disappear from the comparison.
-
-Before starting, agree on the smallest time saving worth adopting, how much extra work a developer can reasonably spend on warnings and how many changes are needed for a useful estimate. Account for related changes from the same developer or team. If the plausible range of results includes both a worthwhile improvement and no improvement, call the trial inconclusive.
-
-If the model identifies the right tests but developers get to a fix just as quickly by running those tests first, use the simpler workflow. If warnings save time, try showing the test name alone and then with a suspected cause in a separate comparison. That would tell us whether the explanation helps. Repeat the evaluation on another repository before drawing broader conclusions.
-
-## Acting on a predicted pass
-
-Suppose early warnings prove useful. Can a predicted pass stand in for running a test? I'd start by recording which runs the model would skip while still running the full suite. That gives us the outcomes we'd otherwise lose.
-
-Facebook researchers first shared [Predictive Test Selection](https://arxiv.org/abs/1810.05286) in 2018. They presented it at the [International Conference on Software Engineering in 2019](https://2019.icse-conferences.org/details/icse-2019-Software-Engineering-in-Practice/22/Predictive-Test-Selection). At merge time, their system used past results to choose which potentially affected tests to run. The full suite ran later on the main branch. The study gives us a way to measure what we lose by running fewer tests. One change can make several tests fail. A single failure can flag the change. The selected tests still flagged almost every change that had a failing test. The authors reported three results.
-
-- The selected tests flagged more than 99.9% of changes with a failing test.
-- They surfaced more than 95% of individual test failures.
-- Infrastructure costs for testing changes fell by half compared with choosing tests based on build dependencies.
-
-Imagine 10,000 individual test runs, ten of which fail. A model that always predicts a pass is 99.9% accurate. It misses every failure. I'd want three numbers before agreeing to skip anything.
-
-- Of the individual runs we'd skip, what share would have failed?
-- Of the changes with at least one failure in the full suite, what share would have no failures left to flag them?
+- Of the runs we'd skip, what share would have failed?
+- Of the changes with a failing test, on what share would the tests we still run miss every failure?
 - How much test-running time would we save at that level of risk?
 
-Before looking at the results, set two limits. Set the maximum share of skipped test runs you can accept turning out to be failures, and the maximum share of failing changes you can accept going unflagged. Zero misses in a handful of cases tells you little about rare failures. If the uncertainty still includes more risk than you can accept, keep running those tests. If you go on to skip some runs, keep running the full suite on a random sample of changes to measure both kinds of misses. After a major dependency upgrade or a rewrite of the tests, resume running the affected tests until you have fresh evidence.
+Set a limit for each kind of miss in advance. If there are too few failures to tell whether the risk is below both limits, keep running the tests. Where a team does start skipping runs, test every change in a random sample through the full suite to check both rates. Resume running affected tests after changes that could invalidate the evidence, such as a major dependency upgrade.
 
-A predicted pass needs stronger evidence than a warning a developer can ignore. A team may also require results from execution for a release, regardless of model performance. Where there is discretion, I'd require more evidence before skipping a test if missing a failure would be costly. How much evidence would you need for the changes your team ships?
+A study of how sunlight travels through the atmosphere shows what that trade can look like. Peter Ukkonen replaced one part of an existing calculation with a neural network. In the benchmark, this cut total calculation time by 25%. On a year of data kept aside for testing, the heating rate differed from the original calculation by an average of 0.02 kelvin per day in absolute terms. A model that replaced a different part of the calculation ran slower than the original. Where you substitute a prediction matters. [Atmospheric radiation study](https://doi.org/10.1029/2021MS002875).
 
-## Checking behaviour against a specification
+## Checking the cart against the rule
 
-A test gives us evidence about a particular case. What I want to know is whether the software behaves as intended. If a specification states that intent precisely, could a model assess the implementation against it directly?
+So far the model has been predicting the results of tests we already have. It could also help us decide what new cases to test. Take another rule for the same cart. Discounts should never make the amount owed negative. Could the model find a case where the cart breaks that rule?
 
-Take one rule for the same shopping cart. A discount must never take the amount owed below zero. Suppose the implementation raises a negative amount back to zero after applying a coupon, then subtracts a loyalty credit. Each discount might have a passing test on its own. A model could propose a cart where the discounts stack and the amount goes negative. Reproduce that case and you have a counterexample to the rule, found outside the original test suite.
+Suppose the cart floors the amount at zero after applying a coupon and then subtracts a loyalty credit. Each discount could have a passing test of its own. A model could propose a cart where both discounts apply and the amount goes negative. Run that case and you can verify the violation.
 
-The existing suite tells us what happened when those tests ran. To judge whether the cart follows the written rule in all cases, we'd need evidence that goes beyond those tests. If there are few enough possible inputs, you might be able to check every case. A proof can establish that a rule holds for all inputs under stated assumptions. A separate implementation of the rule can help check the cases you evaluate. Known counterexamples can show whether the model recognises violations.
+I'd give a model and a property-based testing tool the same time to find new counterexamples. The tool generates inputs to check the rule. Finding a reproducible violation would be useful even if the model couldn't say whether the rule holds for every input. For that broader claim I'd want independent evidence, such as an exhaustive check over a small input space or a proof under stated assumptions.
 
-I'd compare the model with a property-based testing tool, which generates inputs to check a stated rule. Give both the same time to find a new, reproducible counterexample. Whether a prediction can ever provide enough evidence to satisfy a particular requirement is a separate experiment.
+## When prediction is worth the trade
 
-## Where else could prediction pay?
+For a fixed computation, you can measure what a prediction costs and how much it differs from a reference answer. A forecast can help you decide before the answer exists. I can use today's forecast to decide whether to take an umbrella in Wamberal. For 19 June 2028, I'd need observations closer to the date. Whether I'm planning a trip, timing dinner or waiting for a test, the estimate is useful only if it reaches me in time to change what I do.
 
-In a 2023 study, [GraphCast](https://www.science.org/doi/10.1126/science.adi2336) generated a ten-day forecast in under a minute on specialised Google hardware. It was more accurate than the conventional forecast on about nine out of ten of the 1,380 comparisons. Those comparisons cover different weather measures, times into the forecast and, where relevant, heights in the atmosphere. The result applies to forecasts within that study's ten-day horizon.
-
-An arrival estimate based on similar past trips might be enough to decide when to leave without calculating a full route. An estimate of cooking time might help me plan dinner given the dish, oven and temperature. I still need to make the trip and cook the meal. A forecast of loan default or insurance claim risk involves future events, much like the rain forecast. Evidence about how well a model reproduces a fixed computation tells us little about those events.
-
-A practical place to start is a calculation you run often just to get an answer. Take a sample of past runs. Record what was known before each run and what it cost to get the answer. Estimate what a wrong answer would have cost. That gives you a baseline even if nobody trains a model.
-
-I'd try early warnings on one slow test suite first. How much sooner would you need to get useful feedback, and how much investigation would you trade for it?
+Pick a calculation your team runs often to reach a decision. From a sample of past runs, record what was known beforehand, what it cost to get the result and what a wrong answer would have cost. Try the cheapest way to get the result sooner. Replacing a run earns a separate decision. What evidence would let you rely on the prediction alone?

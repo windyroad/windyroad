@@ -4,7 +4,26 @@ Draft for Tom Howard's review. The article is excluded from the production expor
 
 Review date: 2026-12-12
 
-Final article SHA-256: `e16dd0a265ebeb4156405d128e0fa19e3cf8fbe94aa1d6467f3b8b55a1b05c90`
+Final article SHA-256: `f44387d35bd89e870fe700557016b0c87c0fa56cc9ff4a8a2bb9b2a28ae858f3`
+
+## Article flow review
+
+The editorial rubric now requires a reading-order account of the questions the essay opens, the transitions and detours it asks readers to follow, and what the close delivers. The cognitive accessibility guide now requires first-encounter checks at major changes of subject, example, detail or purpose. Reviewers were given the article and their applicable guidance in fresh contexts. Later editorial rounds included the preceding weaknesses as required by the rubric.
+
+| Draft | Editorial verdict | Cold-read verdict | Changes prompted by the review |
+| --- | --- | --- | --- |
+| Baseline `251ce1a` | WEAKNESSES_FOUND. “The simplest way to get earlier feedback” appeared after the model design and historical protocol. The weather return delayed the answer to the title. | REVISE. The warning example and later queue window were hard to reconcile. The jump from a specification counterexample to weather left the connection implicit. | Put the test-first alternative in the opening, use the cart throughout and make the detailed protocol expandable. |
+| Revision `5684ceb` | WEAKNESSES_FOUND. The radiation example establishes a reference, then switches to the GraphCast figures before showing whether the replacement paid off. | REVISE. “Go unflagged” could mean no warning or all remaining tests missing the failure. The collection of forecast examples interrupted the decision about replacement. | Named the remaining tests in the metric, removed the GraphCast detour and added the radiation benchmark's runtime result. |
+| Revision `05d1428` | WEAKNESSES_FOUND. “Closely reproduced” left the error unclear, and the specification example came between the replacement criteria and the observed replacement. | REVISE. The title's replacement question needed an early cue, and the reader needed clearer transitions into the new cart use and the forecast contrast. | Quantified the error alongside the runtime change, moved the benchmark to the replacement section and introduced each change of purpose before the example. |
+| Revision `170d77e`, then final hash above | PASS in round three. The reviewer checked the last wording changes in place and confirmed the pass. | Initially REVISE. “First passing run” could mean a passing test or suite, and the rounding test appeared to introduce a different cart rule. PASS after a full source-order reread of the final draft. It covered the pull quote and expanded methods. | Named the full-suite endpoint, introduced another rule for the same cart, stated both opening questions independently and used the study's error unit. |
+
+Voice and content-risk reviews passed. The source check added Ukkonen's measured runtime and held-out heating-rate comparison from sections 4.1 and 4.2. The prior GraphCast check below is historical. [Atmospheric radiation study](https://doi.org/10.1029/2021MS002875).
+
+Lint and the local static export passed, the latter on retry after the existing Next.js advisory. The article renderer produced the pull quote, all four sections and the expandable methods. The final article remains excluded from the production export.
+
+## Prior browser-reviewed version
+
+Article SHA-256: `e16dd0a265ebeb4156405d128e0fa19e3cf8fbe94aa1d6467f3b8b55a1b05c90`
 
 ## Browser critic rounds
 
@@ -16,7 +35,7 @@ Separate unpersonalized temporary ChatGPT chats received the full article and th
 | `83ee37b` | PASS with advice. It found the prioritised execution comparator and trial design credible. It suggested reporting both the full study population and the group whose original changes failed, and naming a comparator for finding counterexamples. | REVISE. The acceptable developer effort, threshold check, table header, timing of model warnings and two skipping risk limits needed clearer wording. | Clarified those passages. Defined separate table columns for execution and visible feedback, and made clear that a prediction cannot hold up the test run. |
 | `0206182` | PASS with advice. It suggested naming random allocation and property-based testing explicitly. | PASS. No material issues with the article's terminology, numerical examples, table or argument in reading order. | Added those two specifics. Both reviewers checked the changes in the context of the full draft and confirmed PASS. |
 
-## Current voice and content risk
+## Voice and content risk for the prior browser-reviewed version
 
 PASS for voice. PASS for content risk with all five axes low. A separate reviewer covered the full revised article and rechecked the final additions at the hash above. The requested title is retained. The Facebook figures identify the deployment stage and cost comparison from the original paper.
 
