@@ -10,6 +10,30 @@ Default genre: root-cause / prevention guide. Uses a public incident as the entr
 
 Engineering leaders (CTOs, Heads of Engineering, VPs), software developers, and technical founders. Sophisticated technical readers who want to learn something concrete.
 
+## Article flow
+
+Before judging individual passages, reconstruct the argument in reading order. State the question the title and opening create. At each major transition, identify what the reader is waiting to learn and what the next section delivers. Note where the article leaves a question open, changes subject, then returns to it. Include this short reading-order account under RELEVANT CONTEXT, even on a pass.
+
+- **Keep the reader's question in view.** Identify the strongest natural objection or alternative and check when it first matters. If theory, terminology or method delays the answer, name the first point where the reader needs it and what makes the detour costly.
+- **Carry examples and evidence forward.** Look for a worked example the writer can develop as the argument gets harder. A new example should do specific work the current one cannot. Inspect where evidence enters, whether the claim it supports is already in view, and whether the piece must reintroduce the same subject later.
+- **Check the ordinary workflow.** Reconstruct what people ordinarily do, in order, before the proposal enters the picture. Check whether the draft gives them a task, decision or prerequisite that their existing workflow already handles or never requires. Flag any such assumption that changes the problem or inflates the proposal's benefit. Name the action people actually take and what that action tells them. Real variations in practice can be described as such.
+- **Check what is knowable at the point of decision.** Separate what the reader learns in hindsight from what someone could know before acting. A proposed alternative must explain how it obtains the information it relies on. Flag comparisons that give one option knowledge or resources it would have to acquire, then omit that work from the comparison. Explain which missing step could change the conclusion.
+- **Earn each increase in reliance.** When a proposal asks readers to accept more risk or rely on weaker evidence, trace the steps from the familiar, reversible use to the more consequential one. Before each step, check that the draft has shown why the preceding step helps and explained what changes, what new evidence would justify it and who can reasonably stop at the current step. Check the first mention of each higher-consequence choice, including a preview in the opening. A preview can interrupt an unresolved question even when it promises no immediate action. Flag it if the reader has to weigh the later choice before seeing what the simpler use can earn or why anyone would move beyond it. In the reading-order account, name the earliest such interruption, even when the case for the later choice is made elsewhere.
+- **Match detail to the decision.** Keep enough method and evidence in the main path to make the argument credible. Flag protocol detail that suspends the reader's question without helping them answer it. Identify the smallest piece of detail the main argument needs before suggesting a move, cut or supporting section.
+- **Pay off the opening.** Verify that the close returns to the title's question at the level the evidence permits and gives the reader a concrete decision or next step.
+
+A clear paragraph, informative study or worthwhile analogy can still break the flow. For a material break, cite both sides of the transition or the departure and return. State the unresolved reader question, why the intervening material delays it and the smallest change that restores the link. An intentional shift that carries the argument forward is fine. An unresolved material flow problem belongs in WEAKNESSES and prevents a pass.
+
+When changing the flow guidance, try it on a known rough article and a revised version. Give each reader only one version and the guidelines. Check that the rough draft earns concrete findings where it loses the reader and that the revision can pass without penalising purposeful shifts. Record the draft versions, passages and actual verdicts.
+
+## Line-editing pass
+
+Run this as a separate read with its own verdict. Examine the whole article in order, giving the opening particular attention. Quote prose that needs revision even when the reader can infer the intended meaning. Look for vague labels or actions, indirect wording where a concrete verb would carry the meaning, and sentences that repeat what the scene or its surrounding prose already shows. Explain the effect on the reader and suggest a proportionate fix.
+
+Check the status of examples and claims at first encounter. Can the reader tell which events are imagined, which were observed, and which outcomes are proposed or measured? Scope that distinction to the whole passage. A caveat about a single detail can imply that everything else happened. Mark the whole scenario as imagined where needed, and distinguish verified observations from illustrative details in mixed examples. Flag an implication that exceeds the evidence even if each individual sentence could be read correctly in isolation.
+
+Return PASS or REVISE with quoted findings and the scope reviewed. Reserve optional suggestions for choices that leave the writing equally clear and effective. Keep this result separate from the argument, voice, and cognitive-accessibility verdicts.
+
 ## What to read for
 
 Read the draft and return STRENGTHS, WEAKNESSES, and optional RELEVANT CONTEXT, each with specific passage citations. Weigh the article against these analytical-quality axes:

@@ -34,7 +34,17 @@ For cognitive-accessibility reviews, pass `.claude/agents/cognitive-accessibilit
 
 For blog cold-read reviews, use a fresh subagent and the same guide's **First-encounter Comprehension** section. Supply the article and its figures without the conversation, author rationale or earlier verdicts. Require findings in reading order, including visible chart labels at their first appearance; later explanations must not erase an earlier comprehension gap.
 
-For blog concept or structure changes, also invoke a fresh reviewer using `.claude/agents/wr-blog-article-critic.md` and its owned rubric. Supply the whole article and its linked figures for an editorial review of the argument and placement of ideas. For the initial review, do not supply the drafter's rationale or instructions to preserve existing paragraph positions. Keep this verdict separate from the cold-read comprehension verdict, and record the actual coverage of each in the article's review receipt.
+For blog concept or structure changes, also invoke a fresh reviewer using `.claude/agents/wr-blog-article-critic.md` and its owned rubric. Supply the whole article and its linked figures for an editorial review of the argument and placement of ideas. For the initial review, do not supply the drafter's rationale or instructions to preserve existing paragraph positions. Keep this verdict separate from the cold-read comprehension verdict.
+
+### Editorial review workflow
+
+Treat the first draft as provisional. When a substantive issue gets through review, calibrate the critics before revising the content.
+
+1. Identify the general class of error and update the relevant reviewer guidance. Use the [editorial rubric](skills/wr-blog/assets/article-critic-rubric.md) or the [cognitive-accessibility guide](.claude/agents/cognitive-accessibility.md) as appropriate. For practitioner writing, check what people ordinarily do, what they know at each step and how they get the answer today.
+2. Give a fresh reviewer the unchanged draft and the updated guidance without telling them where the flaw is. Iterate until the reviewer identifies the issue. Where useful, test an example from another domain and a sound example to check that the guidance transfers.
+3. Revise the draft and run the updated critics on it.
+
+For blog drafts, also run the [line-editing pass](skills/wr-blog/assets/article-critic-rubric.md#line-editing-pass) in a fresh context. Review the entire draft, including any expandable material. Return its verdict separately from the editorial and cold-read verdicts.
 
 **Build:**
 
