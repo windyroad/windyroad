@@ -44,6 +44,8 @@ Treat the first draft as provisional. When a substantive issue gets through revi
 2. Give a fresh reviewer the unchanged draft and the updated guidance without telling them where the flaw is. Iterate until the reviewer identifies the issue. Where useful, test an example from another domain and a sound example to check that the guidance transfers.
 3. Revise the draft and run the updated critics on it. In the review receipt, record the guidance change, the versions reviewed, what each review covered, its actual verdict and any open findings.
 
+For blog drafts, also run the [line-editing pass](skills/wr-blog/assets/article-critic-rubric.md#line-editing-pass) in a fresh context. Review the entire draft, including any expandable material. Record its verdict separately from the editorial and cold-read verdicts.
+
 **Build:**
 
 - `npm run build` — Next.js static export (produces `out/` directory)

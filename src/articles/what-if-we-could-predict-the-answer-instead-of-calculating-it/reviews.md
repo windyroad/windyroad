@@ -4,6 +4,17 @@ Draft for Tom Howard's review. The article is excluded from the production expor
 
 Review date: 2026-12-14
 
+## Line-editing calibration
+
+The prior draft at `e1a3f3f` passed its argument and comprehension reviews. Tom flagged weak prose in the opening and pointed out that “The timings are hypothetical” can imply the rest of the scene happened. A separate line-editing pass now asks what readers can infer about the status of the whole example, alongside vague actions, implied meaning and repetition.
+
+- On the unchanged article, a fresh line editor returned REVISE and found the misleading scope of the timing caveat. It also found repeated explanations and passages where readers had to infer the intended action or comparison.
+- On unrelated fictional openings, a second reader flagged a timing-only caveat and passed an opening that framed the entire scene as imagined. These examples are outside the general reviewer guidance.
+- The revisions put the imagined framing before the cart scenario, state what the model predicts and what the developer can do, and remove repeated explanation. A later line recheck also caught wording that made proposed predictions sound like completed work. That passage now describes the approach without implying an experiment took place.
+- The cold read prompted a separate heading for deferral and a clearer bridge to the measured runtime and error in the atmospheric example. On rereading, the critic found the prose comparison clear without a figure.
+
+Final line-editing and first-encounter comprehension reviews passed. Final article SHA-256: `a25a11bffdb108b4f40b41cab83f4d0c2c2b5c90ba49b5be9df56ac83266be66`.
+
 ## Review of the progression in trust
 
 Tom identified the jump in the opening of `416393a`: “Trusting a predicted pass enough to skip a run is a separate decision.” The earlier pass missed that readers were still deciding whether an early warning would help.

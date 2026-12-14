@@ -26,6 +26,14 @@ A clear paragraph, informative study or worthwhile analogy can still break the f
 
 When changing the flow guidance, try it on a known rough article and a revised version. Give each reader only one version and the guidelines. Check that the rough draft earns concrete findings where it loses the reader and that the revision can pass without penalising purposeful shifts. Record the draft versions, passages and actual verdicts.
 
+## Line-editing pass
+
+Run this as a separate read with its own verdict. Examine the whole article in order, giving the opening particular attention. Quote prose that needs revision even when the reader can infer the intended meaning. Look for vague labels or actions, indirect wording where a concrete verb would carry the meaning, and sentences that repeat what the scene or its surrounding prose already shows. Explain the effect on the reader and suggest a proportionate fix.
+
+Check the status of examples and claims at first encounter. Can the reader tell which events are imagined, which were observed, and which outcomes are proposed or measured? Scope that distinction to the whole passage. A caveat about a single detail can imply that everything else happened. Mark the whole scenario as imagined where needed, and distinguish verified observations from illustrative details in mixed examples. Flag an implication that exceeds the evidence even if each individual sentence could be read correctly in isolation.
+
+Return PASS or REVISE with quoted findings and the scope reviewed. Reserve optional suggestions for choices that leave the writing equally clear and effective. Keep this result separate from the argument, voice, and cognitive-accessibility verdicts.
+
 ## What to read for
 
 Read the draft and return STRENGTHS, WEAKNESSES, and optional RELEVANT CONTEXT, each with specific passage citations. Weigh the article against these analytical-quality axes:
