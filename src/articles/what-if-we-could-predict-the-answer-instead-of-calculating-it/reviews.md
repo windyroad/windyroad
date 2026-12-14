@@ -2,7 +2,23 @@
 
 Draft for Tom Howard's review. The article is excluded from the production export. The date is provisional. Social drafts are staged after the canonical article is published under the repository's workflow.
 
-Review date: 2026-12-12
+Review date: 2026-12-14
+
+## Ordinary-workflow calibration
+
+The prior draft at `451cefe` assumed the developer works out which test will fail before running tests. The earlier reviews had checked what the alternatives could know, leaving this assumed step unchallenged. The editorial rubric now separately requires a reviewer to reconstruct the ordinary workflow and flag invented tasks that change the comparison.
+
+- **Unchanged draft.** A fresh editorial critic returned WEAKNESSES_FOUND and identified “Working out which test will fail is part of the job.” It explained that the developer can run the cart tests and use their results to find a failure. It also identified the missing cost of finding candidate tests and context, and the difference between an early lead and a confirmed result.
+- **Transfer check.** A separate reviewer flagged a fictional workflow that had editors identify broken links before running a link checker. It accepted a workflow that runs the checker first and uses the model to suggest replacements for the links it flags.
+- **First revision.** The editorial critic confirmed the focused-run comparison and flagged a similar issue in the counterexample section. A developer who sees the interaction can write a targeted test. The next draft gives that action its place and counts setup and verification in the comparison for harder cases. The cold reader identified ambiguity in the opening timings, where the Facebook evidence fits, the connection to replacing a calculation, and when the protocol trains a model. The draft now names the warning and completed run as separate milestones, explains the evidence before its figures, and clarifies the transitions and the training step.
+
+The editorial recheck passed. The cold reader found one remaining ambiguous reference in the benchmark and confirmed that naming the faster replacement resolves it. The final draft applies that clarification. Draft metadata, existing source links and the Markdown disclosure were checked.
+
+Final ordinary-workflow revision SHA-256: `f1b1deb0084f7899601355bfc94152c6159812c07f3124cdc8f1a4135e245442`.
+
+## Previous critic rounds
+
+Earlier review date: 2026-12-12
 
 Final article SHA-256: `edbc3503b794582e908c04c512dd229d89873e46547dad8cf6a2b5ca0f7214ab`
 
