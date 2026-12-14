@@ -4,6 +4,19 @@ Draft for Tom Howard's review. The article is excluded from the production expor
 
 Review date: 2026-12-14
 
+## Review of the progression in trust
+
+Tom identified the jump in the opening of `416393a`: “Trusting a predicted pass enough to skip a run is a separate decision.” The earlier pass missed that readers were still deciding whether an early warning would help.
+
+- The updated cold reader flagged the opening on the unchanged draft and explained what confidence was missing. The first editorial reviewer treated the line as a preview. The rubric now requires critics to inspect the first mention of a more consequential choice, including a preview, and name the question it interrupts. A fresh editorial critic then flagged the exact jump on the same unchanged draft without being told where to look.
+- A separate transfer check flagged an outline that jumped from ordering inspections to cancelling one. It accepted an outline that first tested reordering while keeping every check, then bounded the higher-stakes decision and proposed observing hypothetical misses. Those examples are outside the durable reviewer guidance.
+- The article now earns each step in order. It tries an advisory warning, separately tests reordering while keeping every run, considers postponing results for checks that need not block a decision, and only then measures the case for leaving out an eligible run. It shows where a team can stop. The new section on rules starts by verifying a proposed case and describes the stronger evidence needed for a broader claim.
+- The first rewrite still moved from useful warnings to changing the queue before defining what result it would require. It also treated a later run too much like a run avoided altogether. The editorial findings led to explicit trial and stop criteria for both steps. The cold-read findings led to a clearer missing input example and a distinction between submission-time evidence and later results for historical evaluation.
+
+Final editorial and first-encounter comprehension verdicts both passed on the same article revision. The cold read covered the full text and optional trial protocol. Draft metadata, source links, disclosure, and section order were checked.
+
+Final progression revision SHA-256: `56a5c5d7e2e6c5c86040d88c8a74f7a81d5136fabb0178a58b5a6a4896315d97`.
+
 ## Ordinary-workflow calibration
 
 The prior draft at `451cefe` assumed the developer works out which test will fail before running tests. The earlier reviews had checked what the alternatives could know, leaving this assumed step unchallenged. The editorial rubric now separately requires a reviewer to reconstruct the ordinary workflow and flag invented tasks that change the comparison.
